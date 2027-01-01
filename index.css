@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0d3d2d;
+    color: #f7f3e8;
+  }
+}
+
+.card-scene {
+  perspective: 1000px;
+}
+
+.card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-front {
+  transform: rotateY(180deg);
+}
+
+@keyframes cardShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  22% {
+    transform: translateX(-4px);
+  }
+  55% {
+    transform: translateX(4px);
+  }
+  82% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes cardMatchPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cardSwapPulse {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  35% {
+    transform: scale(0.92) translateY(-5px);
+  }
+  70% {
+    transform: scale(1.04) translateY(0);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+.card-shake {
+  animation: cardShake 0.32s ease-in-out;
+}
+
+.card-matched-pop {
+  animation: cardMatchPop 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-swapped {
+  animation: cardSwapPulse 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition: none;
+  }
+  .card-face-back {
+    transition: opacity 0.16s ease;
+  }
+  .card-face-front {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+  .card-inner.is-flipped {
+    transform: none;
+  }
+  .card-inner.is-flipped .card-face-back {
+    opacity: 0;
+  }
+  .card-inner.is-flipped .card-face-front {
+    opacity: 1;
+  }
+  .card-shake,
+  .card-matched-pop,
+  .card-swapped {
+    animation: none;
+  }
+}
